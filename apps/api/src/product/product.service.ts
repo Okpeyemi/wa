@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { prisma } from '@wa-commerce/db';
-import { CreateProductDto, Product } from '@wa-commerce/types';
+import { Product } from '@wa-commerce/types';
 
 @Injectable()
 export class ProductService {

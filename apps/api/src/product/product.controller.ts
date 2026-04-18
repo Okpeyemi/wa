@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, BadRequestException } from '@nestjs/common';
 import { ProductService } from './product.service';
 
 @Controller('products')
@@ -7,6 +7,7 @@ export class ProductController {
 
   @Get()
   findByVendor(@Query('vendorSlug') vendorSlug: string) {
+    if (!vendorSlug) throw new BadRequestException('vendorSlug query param is required');
     return this.productService.findByVendorSlug(vendorSlug);
   }
 
