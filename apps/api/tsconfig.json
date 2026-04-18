@@ -4,7 +4,12 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "emitDecoratorMetadata": true,
-    "experimentalDecorators": true
+    "experimentalDecorators": true,
+    "paths": {
+      "@wa-commerce/db": ["../../packages/db/src/index.ts"],
+      "@wa-commerce/types": ["../../packages/types/src/index.ts"],
+      "@wa-commerce/config": ["../../packages/config/src/index.ts"]
+    }
   },
   "include": ["src", "test"]
 }
