@@ -30,7 +30,7 @@ export class MediaService {
     try {
       const result = await new Promise<{ secure_url: string }>((resolve, reject) => {
         cloudinary.uploader.upload_stream({ folder }, (error, result) => {
-          if (error || !result) reject(error);
+          if (error || !result) reject(error ?? new Error('upload_stream returned no result'));
           else resolve(result);
         }).end(buffer);
       });
