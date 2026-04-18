@@ -35,4 +35,13 @@ export class VendorService {
       data: dto,
     }) as unknown as Promise<Vendor>;
   }
+
+  async findBySlugWithCategory(slug: string) {
+    const vendor = await prisma.vendor.findUnique({
+      where: { slug },
+      include: { category: true },
+    });
+    if (!vendor) throw new NotFoundException('Vendor not found');
+    return vendor;
+  }
 }

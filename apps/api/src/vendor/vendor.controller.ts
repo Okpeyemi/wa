@@ -1,4 +1,4 @@
-import { Controller, Get, Patch, Body, UseGuards, Req } from '@nestjs/common';
+import { Controller, Get, Patch, Body, UseGuards, Req, Param } from '@nestjs/common';
 import { VendorService } from './vendor.service';
 import { ClerkGuard } from '../auth/clerk.guard';
 import { UpdateVendorDto } from '@wa-commerce/types';
@@ -21,5 +21,10 @@ export class VendorController {
   ) {
     const vendor = await this.vendorService.findByClerkUserId(req.auth.sub);
     return this.vendorService.update(vendor.id, dto);
+  }
+
+  @Get('by-slug/:slug')
+  async getBySlug(@Param('slug') slug: string) {
+    return this.vendorService.findBySlugWithCategory(slug);
   }
 }
