@@ -8,13 +8,17 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
+    "@nestjs/bullmq": "^11.0.4",
     "@nestjs/common": "^10.0.0",
+    "@nestjs/config": "^3.0.0",
     "@nestjs/core": "^10.0.0",
     "@nestjs/platform-fastify": "^10.0.0",
-    "@nestjs/config": "^3.0.0",
     "@wa-commerce/config": "workspace:*",
     "@wa-commerce/db": "workspace:*",
     "@wa-commerce/types": "workspace:*",
+    "axios": "^1.15.0",
+    "bullmq": "^5.74.1",
+    "cloudinary": "^2.9.0",
     "jose": "^5.0.0",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.0"
@@ -29,11 +33,19 @@
     "typescript": "^5.4.0"
   },
   "jest": {
-    "moduleFileExtensions": ["js", "json", "ts"],
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
-    "transform": { "^.+\\.(t|j)s$": "ts-jest" },
-    "collectCoverageFrom": ["**/*.(t|j)s"],
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s"
+    ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"
   }
