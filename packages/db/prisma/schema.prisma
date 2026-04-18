@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Vendor {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  name              String
+  phone             String   @unique
+  whatsappSessionId String?
+  photoUrl          String?
+  categoryId        String?
+  quartier          String?
+  arrondissement    String?
+  isLive            Boolean  @default(false)
+  clerkUserId       String   @unique
+  createdAt         DateTime @default(now())
+
+  category Category? @relation(fields: [categoryId], references: [id])
+  products Product[]
+  orders   Order[]
+
+  @@index([slug])
+  @@index([clerkUserId])
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  nameFr   String
+  slug     String    @unique
+  vendors  Vendor[]
+  products Product[]
+}
+
+model Product {
+  id            String        @id @default(cuid())
+  vendorId      String
+  categoryId    String?
+  name          String
+  description   String?
+  price         Int
+  images        String[]
+  stockStatus   StockStatus   @default(available)
+  source        ProductSource @default(manual)
+  meilisearchId String?
+  createdAt     DateTime      @default(now())
+
+  vendor     Vendor      @relation(fields: [vendorId], references: [id])
+  category   Category?   @relation(fields: [categoryId], references: [id])
+  orderItems OrderItem[]
+
+  @@index([vendorId])
+  @@index([categoryId])
+}
+
+model Client {
+  id          String   @id @default(cuid())
+  phone       String   @unique
+  name        String
+  clerkUserId String?  @unique
+  quartier    String?
+  createdAt   DateTime @default(now())
+
+  orders Order[]
+}
+
+model Order {
+  id                 String      @id @default(cuid())
+  vendorId           String
+  clientId           String?
+  clientName         String
+  clientPhone        String
+  status             OrderStatus @default(pending)
+  total              Int
+  whatsappNotifiedAt DateTime?
+  createdAt          DateTime    @default(now())
+
+  vendor  Vendor      @relation(fields: [vendorId], references: [id])
+  client  Client?     @relation(fields: [clientId], references: [id])
+  items   OrderItem[]
+  payment Payment?
+
+  @@index([vendorId])
+  @@index([status])
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  quantity  Int
+  unitPrice Int
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model Payment {
+  id                String          @id @default(cuid())
+  orderId           String          @unique
+  provider          PaymentProvider
+  providerRef       String?
+  status            PaymentStatus   @default(initiated)
+  amount            Int
+  webhookReceivedAt DateTime?
+  createdAt         DateTime        @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([status])
+}
+
+enum StockStatus {
+  available
+  out_of_stock
+}
+
+enum ProductSource {
+  wa_catalog
+  manual
+}
+
+enum OrderStatus {
+  pending
+  confirmed
+  paid
+  delivered
+  cancelled
+}
+
+enum PaymentProvider {
+  mtn
+  moov
+}
+
+enum PaymentStatus {
+  initiated
+  success
+  failed
+}
