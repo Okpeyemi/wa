@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server';
+import Link from 'next/link';
 
 export default async function DashboardPage() {
   await auth();
@@ -28,9 +29,12 @@ export default async function DashboardPage() {
         <p className="text-green-700 text-sm mb-4">
           Connectez votre compte WhatsApp Business pour importer automatiquement votre catalogue.
         </p>
-        <button className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
+        <Link
+          href="/dashboard/whatsapp"
+          className="inline-block bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors"
+        >
           Connecter WhatsApp
-        </button>
+        </Link>
       </div>
     </div>
   );
